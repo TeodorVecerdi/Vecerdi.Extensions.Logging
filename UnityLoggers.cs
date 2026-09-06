@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Threading;
 using Microsoft.Extensions.Logging;
+using Unity.Scripting.LifecycleManagement;
 
 namespace Vecerdi.Extensions.Logging;
 
@@ -12,6 +13,7 @@ namespace Vecerdi.Extensions.Logging;
 /// forwards to the provided factory. If that factory is disposed before <see cref="Initialize"/> is
 /// called with <c>null</c>, the loggers fall back on their own.
 /// </summary>
+[NoAutoStaticsCleanup]
 public static class UnityLoggers {
     private static readonly ConcurrentDictionary<string, ForwardingLogger> s_Loggers = new();
     private static readonly Lazy<ILoggerFactory> s_Fallback = new(() => LoggerFactory.Create(builder => {

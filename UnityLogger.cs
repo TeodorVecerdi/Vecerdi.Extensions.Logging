@@ -1,5 +1,6 @@
 using System.Text;
 using Microsoft.Extensions.Logging;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using ILogger = Microsoft.Extensions.Logging.ILogger;
 using Object = UnityEngine.Object;
@@ -171,6 +172,7 @@ internal sealed class UnityLogger(string categoryName, Func<UnityLoggerOptions> 
         }
     }
 
+    [NoAutoStaticsCleanup]
     private sealed class NullScope : IDisposable {
         public static NullScope Instance { get; } = new();
         public void Dispose() { }
