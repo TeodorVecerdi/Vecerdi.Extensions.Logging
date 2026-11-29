@@ -141,9 +141,9 @@ internal sealed class UnityLogger(string categoryName, Func<UnityLoggerOptions> 
     /// the formatted header plus the original exception's type and message, and the trace is the original
     /// exception chain rendered the way Unity renders nested exceptions ("Rethrow as" lines between them).
     /// </summary>
-#pragma warning disable CA1032, CA1064
+#pragma warning disable CA1064
     internal sealed class LoggedException(string header, Exception original) : Exception(BuildMessage(header, original)) {
-#pragma warning restore CA1032, CA1064
+#pragma warning restore CA1064
         public Exception Original { get; } = original;
 
         public override string StackTrace => BuildTrace(Original);
