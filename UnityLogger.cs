@@ -137,11 +137,13 @@ internal sealed class UnityLogger(string categoryName, Func<UnityLoggerOptions> 
 
     /// <summary>
     /// What <c>Debug.LogException</c> receives for an error with an exception. Unity builds the entry from
-    /// the exception's type name, <see cref="Message"/> and <see cref="StackTrace"/>: the message carries
+    /// the exception's type name, <see cref="Exception.Message"/> and <see cref="StackTrace"/>: the message carries
     /// the formatted header plus the original exception's type and message, and the trace is the original
     /// exception chain rendered the way Unity renders nested exceptions ("Rethrow as" lines between them).
     /// </summary>
+#pragma warning disable CA1032, CA1064
     internal sealed class LoggedException(string header, Exception original) : Exception(BuildMessage(header, original)) {
+#pragma warning restore CA1032, CA1064
         public Exception Original { get; } = original;
 
         public override string StackTrace => BuildTrace(Original);
