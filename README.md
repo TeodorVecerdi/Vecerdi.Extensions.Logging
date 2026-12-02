@@ -57,6 +57,10 @@ source under `Assets/`:
 git submodule add https://github.com/TeodorVecerdi/Vecerdi.Extensions.Logging.git Assets/Scripts/Vecerdi.Extensions.Logging
 ```
 
+It needs the `Vecerdi.Extensions.Core` assembly, which is the `Core/` folder of
+[Vecerdi.Extensions.UnityCore](https://github.com/TeodorVecerdi/Vecerdi.Extensions.UnityCore); embed that
+library the same way.
+
 The sources use nullable reference types. Add a `csc.rsp` beside the asmdef (it is gitignored here so
 each project keeps its own conventions), at minimum:
 
@@ -123,6 +127,11 @@ container's factory once it exists and every logger obtained so far switches on 
 UnityLoggers.Initialize(provider.GetRequiredService<ILoggerFactory>());   // after the container is built
 UnityLoggers.Initialize(null);                                             // on teardown
 ```
+
+`UnityLoggers` is a thin front for `Loggers` in `Vecerdi.Extensions.Core`, which is where the
+forwarding lives so that engine-free code can log without referencing Unity. This library installs
+the Unity console as that class's fallback when the editor or player starts. Whatever engine-free
+code logged before then was kept, and reaches the console at that point.
 
 ### Linking entries to a scene object
 
