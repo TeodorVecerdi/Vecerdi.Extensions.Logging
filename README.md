@@ -20,9 +20,10 @@ System.IO.IOException: The database is locked
   do on .NET. Filtering is left to `LoggerFactory`; the provider only formats and writes.
 - **Configured like the built-in providers.** The provider alias is `Unity`, so level rules and output
   options both live under `Logging:Unity`, exactly the way `Logging:Console` works.
-- **Static access for code outside the container.** `UnityLoggers.For<T>()` works from editor
-  scripts, static classes, and before any container exists, and forwards to the real
-  `ILoggerFactory` as soon as one is handed over, so the result is safe to keep in a static field.
+- **Static access for code outside the container.** `Loggers.For<T>()` (from
+  `Vecerdi.Extensions.Core`) works from editor scripts, static classes, engine-free code, and before
+  any container exists. This library makes the Unity console its destination until a real
+  `ILoggerFactory` is handed over, so the result is safe to keep in a static field.
 - **Stack traces on your terms.** Capturing a stack trace is the expensive part of a Unity log call.
   `StackTraces` limits capture to warnings and errors, errors only, or nothing, per provider, without
   touching the project-wide setting.
@@ -56,6 +57,10 @@ source under `Assets/`:
 ```
 git submodule add https://github.com/TeodorVecerdi/Vecerdi.Extensions.Logging.git Assets/Scripts/Vecerdi.Extensions.Logging
 ```
+
+It needs the `Vecerdi.Extensions.Core` assembly, which is the `Core/` folder of
+[Vecerdi.Extensions.UnityCore](https://github.com/TeodorVecerdi/Vecerdi.Extensions.UnityCore); embed that
+library the same way.
 
 The sources use nullable reference types. Add a `csc.rsp` beside the asmdef (it is gitignored here so
 each project keeps its own conventions), at minimum:
@@ -112,16 +117,23 @@ public sealed class MovieImporter(ILogger<MovieImporter> logger) {
 For static classes, editor scripts, or anything that runs before the container is built:
 
 ```csharp
-private static readonly ILogger s_Logger = UnityLoggers.For<CompilationMenuItems>();
+using Vecerdi.Extensions.UnityCore.Logging;
+
+private static readonly ILogger s_Logger = Loggers.For<CompilationMenuItems>();
 ```
 
-These loggers start on a built-in factory (Unity console, Information and above). Hand over your
-container's factory once it exists and every logger obtained so far switches on its next use; pass
-`null` to go back to the fallback, e.g. when leaving play mode with domain reload disabled:
+`Loggers` lives in `Vecerdi.Extensions.Core`, so that engine-free code can log without referencing
+Unity. This library installs the Unity console as its fallback (Information and above) when the
+editor or player starts; there is nothing to call. Whatever was logged before then was kept, and
+reaches the console at that point.
+
+Hand over your container's factory once it exists and every logger obtained so far switches on its
+next use; pass `null` to go back to the console, e.g. when leaving play mode with domain reload
+disabled:
 
 ```csharp
-UnityLoggers.Initialize(provider.GetRequiredService<ILoggerFactory>());   // after the container is built
-UnityLoggers.Initialize(null);                                             // on teardown
+Loggers.Initialize(provider.GetRequiredService<ILoggerFactory>());   // after the container is built
+Loggers.Initialize(null);                                             // on teardown
 ```
 
 ### Linking entries to a scene object
@@ -157,7 +169,7 @@ internal static class LoggingConfiguration {
             });
         });
 
-        ServiceManager.RegisterPostInitializationAction(provider => UnityLoggers.Initialize(provider.GetRequiredService<ILoggerFactory>()));
+        ServiceManager.RegisterPostInitializationAction(provider => Loggers.Initialize(provider.GetRequiredService<ILoggerFactory>()));
     }
 }
 ```

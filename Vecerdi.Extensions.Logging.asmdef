@@ -1,7 +1,9 @@
 {
     "name": "Vecerdi.Extensions.Logging",
     "rootNamespace": "",
-    "references": [],
+    "references": [
+        "Vecerdi.Extensions.Core"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
