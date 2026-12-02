@@ -20,23 +20,4 @@ public sealed class UnityLoggerOptionsTests {
         Assert.That(options.FormatCategory(category), Is.EqualTo(expected));
     }
 
-    [Test]
-    public void CategoryName_PlainType_IsFullName() {
-        Assert.That(UnityLoggers.CategoryName(typeof(UnityLoggerOptions)), Is.EqualTo("Vecerdi.Extensions.Logging.UnityLoggerOptions"));
-    }
-
-    [Test]
-    public void CategoryName_GenericType_DropsArityAndArguments() {
-        Assert.That(UnityLoggers.CategoryName(typeof(List<int>)), Is.EqualTo("System.Collections.Generic.List"));
-        Assert.That(UnityLoggers.CategoryName(typeof(Dictionary<,>)), Is.EqualTo("System.Collections.Generic.Dictionary"));
-    }
-
-    [Test]
-    public void CategoryName_NestedType_UsesDots() {
-        Assert.That(UnityLoggers.CategoryName(typeof(Outer.Inner)), Is.EqualTo("Vecerdi.Extensions.Logging.Tests.UnityLoggerOptionsTests.Outer.Inner"));
-    }
-
-    private static class Outer {
-        internal sealed class Inner;
-    }
 }

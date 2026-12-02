@@ -5,6 +5,7 @@ using Microsoft.Extensions.Logging;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using Vecerdi.Extensions.UnityCore.Logging;
 using ILogger = Microsoft.Extensions.Logging.ILogger;
 
 namespace Vecerdi.Extensions.Logging.Tests;
@@ -198,21 +199,21 @@ public sealed class UnityLoggerOutputTests {
     }
 
     [Test]
-    public void UnityLoggers_SurviveTheFactoryBeingDisposed_ByFallingBack() {
-        var logger = UnityLoggers.For("Test.Static.Disposed");
+    public void StaticLoggers_SurviveTheFactoryBeingDisposed_ByFallingBackOnTheConsole() {
+        var logger = Loggers.For("Test.Static.Disposed");
         var factory = LoggerFactory.Create(builder => builder.AddUnityLogging(o => o.EnableColoredOutput = false));
 
         try {
-            UnityLoggers.Initialize(factory);
+            Loggers.Initialize(factory);
             logger.LogInformation("through the container");
             factory.Dispose();
 
             // The host disposed its container without calling Initialize(null) first (MediaVault does exactly
             // this while play mode is exiting). Logging must not throw, and must land via the fallback.
-            Assert.DoesNotThrow(() => UnityLoggers.For("Test.Static.Disposed.Fresh").LogInformation("after dispose"));
+            Assert.DoesNotThrow(() => Loggers.For("Test.Static.Disposed.Fresh").LogInformation("after dispose"));
             Assert.DoesNotThrow(() => logger.LogWarning("after dispose, cached logger"));
         } finally {
-            UnityLoggers.Initialize(null);
+            Loggers.Initialize(null);
         }
 
         Assert.That(m_Entries, Has.Count.EqualTo(3));
@@ -221,8 +222,8 @@ public sealed class UnityLoggerOutputTests {
     }
 
     [Test]
-    public void UnityLoggers_FollowInitialize_ForAlreadyCreatedLoggers() {
-        var logger = UnityLoggers.For("Test.Static.Category");
+    public void StaticLoggers_FollowInitialize_AndGoBackToTheConsoleAtInformation() {
+        var logger = Loggers.For("Test.Static.Category");
         var factory = LoggerFactory.Create(builder => {
             builder.SetMinimumLevel(LogLevel.Trace);
             builder.AddUnityLogging(o => {
@@ -232,13 +233,13 @@ public sealed class UnityLoggerOutputTests {
         });
 
         try {
-            UnityLoggers.Initialize(factory);
+            Loggers.Initialize(factory);
             logger.LogDebug("routed");
 
             Assert.That(m_Entries, Has.Count.EqualTo(1), "Debug is below the fallback's Information floor, so this proves the container factory is in use");
             Assert.That(m_Entries[0].Message, Is.EqualTo("[Debug, Test.Static.Category] routed"));
         } finally {
-            UnityLoggers.Initialize(null);
+            Loggers.Initialize(null);
         }
 
         logger.LogDebug("dropped by the fallback");
