@@ -1,0 +1,35 @@
+{
+    "name": "Vecerdi.Extensions.Logging.UnityCore.Tests",
+    "rootNamespace": "",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Vecerdi.Extensions.Logging",
+        "Vecerdi.Extensions.Logging.UnityCore",
+        "Vecerdi.Extensions.Core"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "Microsoft.Extensions.Logging.Abstractions.dll",
+        "Microsoft.Extensions.Logging.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "VELOG_UNITY_CORE_SUPPORT"
+    ],
+    "versionDefines": [
+        {
+            "name": "ai.vecerdi.extensions.unity-core",
+            "expression": "",
+            "define": "VELOG_UNITY_CORE_SUPPORT"
+        }
+    ],
+    "noEngineReferences": false
+}

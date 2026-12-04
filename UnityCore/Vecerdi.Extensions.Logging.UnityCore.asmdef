@@ -1,0 +1,28 @@
+{
+    "name": "Vecerdi.Extensions.Logging.UnityCore",
+    "rootNamespace": "",
+    "references": [
+        "Vecerdi.Extensions.Logging",
+        "Vecerdi.Extensions.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Microsoft.Extensions.Logging.Abstractions.dll",
+        "Microsoft.Extensions.Logging.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "VELOG_UNITY_CORE_SUPPORT"
+    ],
+    "versionDefines": [
+        {
+            "name": "ai.vecerdi.extensions.unity-core",
+            "expression": "",
+            "define": "VELOG_UNITY_CORE_SUPPORT"
+        }
+    ],
+    "noEngineReferences": false
+}

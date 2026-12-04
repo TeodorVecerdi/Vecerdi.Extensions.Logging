@@ -58,9 +58,12 @@ source under `Assets/`:
 git submodule add https://github.com/TeodorVecerdi/Vecerdi.Extensions.Logging.git Assets/Scripts/Vecerdi.Extensions.Logging
 ```
 
-It needs the `Vecerdi.Extensions.Core` assembly, which is the `Core/` folder of
-[Vecerdi.Extensions.UnityCore](https://github.com/TeodorVecerdi/Vecerdi.Extensions.UnityCore); embed that
-library the same way.
+[Vecerdi.Extensions.UnityCore](https://github.com/TeodorVecerdi/Vecerdi.Extensions.UnityCore) is
+optional. When it is in the project too, the `Vecerdi.Extensions.Logging.UnityCore` assembly (the
+`UnityCore/` folder) makes the Unity console the place its `Loggers` write to. That assembly is
+compiled only when the `VELOG_UNITY_CORE_SUPPORT` define is set. With UnityCore installed as a
+package, the define is set for you. With UnityCore embedded under `Assets/`, add it to the
+project's scripting define symbols in Player Settings.
 
 The sources use nullable reference types. Add a `csc.rsp` beside the asmdef (it is gitignored here so
 each project keeps its own conventions), at minimum:
