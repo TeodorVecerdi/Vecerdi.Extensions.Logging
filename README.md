@@ -162,7 +162,8 @@ apply to these entries.
 ## Scopes
 
 Push a `UnityEngine.Object` as a scope, and every entry logged while the scope is open has that
-object as its context. Clicking the entry in the console selects the object:
+object as its context. Clicking the entry in the console selects the object. When several such
+scopes are open, the innermost one is the context:
 
 ```csharp
 using (logger.BeginScope(gameObject)) {

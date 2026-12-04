@@ -175,6 +175,44 @@ public sealed class UnityLoggerOutputTests {
     }
 
     [Test]
+    public void NestedUnityObjectScopes_TheInnermostIsTheEntrysContext() {
+        var logger = CreateLogger();
+        var outer = new GameObject("outer-scope");
+        var inner = new GameObject("inner-scope");
+        var original = Debug.unityLogger.logHandler;
+        var capture = new ContextCapturingHandler(original);
+        Debug.unityLogger.logHandler = capture;
+        try {
+            using (logger.BeginScope(outer)) {
+                logger.LogInformation("in the outer scope");
+                using (logger.BeginScope(inner)) {
+                    logger.LogInformation("in the inner scope");
+                }
+            }
+
+            Assert.That(capture.Contexts, Is.EqualTo(new UnityEngine.Object[] { outer, inner }));
+        } finally {
+            Debug.unityLogger.logHandler = original;
+            UnityEngine.Object.DestroyImmediate(outer);
+            UnityEngine.Object.DestroyImmediate(inner);
+        }
+    }
+
+    private sealed class ContextCapturingHandler(ILogHandler inner) : ILogHandler {
+        public List<UnityEngine.Object?> Contexts { get; } = [];
+
+        public void LogFormat(LogType logType, UnityEngine.Object context, string format, params object[] args) {
+            Contexts.Add(context);
+            inner.LogFormat(logType, context, format, args);
+        }
+
+        public void LogException(Exception exception, UnityEngine.Object context) {
+            Contexts.Add(context);
+            inner.LogException(exception, context);
+        }
+    }
+
+    [Test]
     public void CategorySegments_Null_ShowsFullCategory() {
         CreateLogger(o => o.CategorySegments = null).LogInformation("full");
 

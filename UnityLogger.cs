@@ -81,8 +81,8 @@ internal sealed class UnityLogger(string categoryName, Func<UnityLoggerOptions> 
 
     /// <summary>
     /// Walks the active scopes once: a <see cref="UnityEngine.Object"/> pushed as a scope becomes the
-    /// entry's context (click-to-select in the console); everything else is rendered as text when
-    /// <paramref name="renderText"/> is set.
+    /// entry's context (click-to-select in the console), the innermost one when several are open;
+    /// everything else is rendered as text when <paramref name="renderText"/> is set.
     /// </summary>
     private ScopeInfo CollectScopes(bool renderText) {
         if (m_ScopeProvider is null) {
@@ -105,7 +105,7 @@ internal sealed class UnityLogger(string categoryName, Func<UnityLoggerOptions> 
 
         public void Visit(object? scope) {
             if (scope is Object unityObject) {
-                Context ??= unityObject;
+                Context = unityObject;
                 return;
             }
 
