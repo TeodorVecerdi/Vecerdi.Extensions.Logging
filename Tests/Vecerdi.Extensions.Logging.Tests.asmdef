@@ -4,8 +4,7 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "Vecerdi.Extensions.Logging",
-        "Vecerdi.Extensions.Core"
+        "Vecerdi.Extensions.Logging"
     ],
     "includePlatforms": [
         "Editor"

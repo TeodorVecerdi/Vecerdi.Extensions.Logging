@@ -1,8 +1,9 @@
+using System;
 using Microsoft.Extensions.Logging;
 using Unity.Scripting.LifecycleManagement;
 using Vecerdi.Extensions.UnityCore.Logging;
 
-namespace Vecerdi.Extensions.Logging;
+namespace Vecerdi.Extensions.Logging.UnityCore;
 
 /// <summary>
 /// Makes the Unity console the place <see cref="Loggers"/> writes to while no host has handed over an
