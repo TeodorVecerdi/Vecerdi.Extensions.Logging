@@ -208,8 +208,8 @@ This support is in a separate assembly, `Vecerdi.Extensions.Logging.UnityCore`, 
 only when the `VELOG_UNITY_CORE_SUPPORT` define is set:
 
 - With UnityCore installed through the Package Manager, the define is set for you.
-- With UnityCore embedded under `Assets/`, add `VELOG_UNITY_CORE_SUPPORT` to **Scripting Define
-  Symbols** in the Player settings.
+- With UnityCore embedded under `Assets/`, add `VELOG_UNITY_CORE_SUPPORT` to **Scripting Define Symbols**
+  in the Player settings.
 
 ## With Vecerdi.Extensions.DependencyInjection
 
