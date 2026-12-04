@@ -162,7 +162,8 @@ apply to these entries.
 ## Scopes
 
 Push a `UnityEngine.Object` as a scope, and every entry logged while the scope is open has that
-object as its context. Clicking the entry in the console selects the object:
+object as its context. Clicking the entry in the console selects the object. When several such
+scopes are open, the innermost one is the context:
 
 ```csharp
 using (logger.BeginScope(gameObject)) {
@@ -208,8 +209,8 @@ This support is in a separate assembly, `Vecerdi.Extensions.Logging.UnityCore`, 
 only when the `VELOG_UNITY_CORE_SUPPORT` define is set:
 
 - With UnityCore installed through the Package Manager, the define is set for you.
-- With UnityCore embedded under `Assets/`, add `VELOG_UNITY_CORE_SUPPORT` to **Scripting Define
-  Symbols** in the Player settings.
+- With UnityCore embedded under `Assets/`, add `VELOG_UNITY_CORE_SUPPORT` to **Scripting Define Symbols**
+  in the Player settings.
 
 ## With Vecerdi.Extensions.DependencyInjection
 
