@@ -1,0 +1,27 @@
+{
+    "name": "ai.vecerdi.extensions.logging",
+    "version": "0.1.0",
+    "displayName": "Vecerdi Logging",
+    "description": "A Microsoft.Extensions.Logging provider that writes to the Unity console: a coloured [Level, Category] header in the editor, one console entry per log call, exceptions kept in one entry, scopes, and per-level control over stack trace capture. Requires the Microsoft.Extensions.Logging NuGet packages, installed separately.",
+    "license": "MIT",
+    "unity": "7000.0",
+    "changelogUrl": "https://github.com/TeodorVecerdi/Vecerdi.Extensions.Logging/blob/main/CHANGELOG.md",
+    "licensesUrl": "https://github.com/TeodorVecerdi/Vecerdi.Extensions.Logging/blob/main/LICENSE",
+    "keywords": [
+        "logging",
+        "ilogger",
+        "console",
+        "microsoft.extensions.logging"
+    ],
+    "author": {
+        "name": "Teodor Vecerdi",
+        "email": "teodor@vecerdi.ai",
+        "url": "https://github.com/TeodorVecerdi"
+    },
+    "dependencies": {},
+    "repository": {
+        "url": "https://github.com/TeodorVecerdi/Vecerdi.Extensions.Logging.git",
+        "type": "git"
+    },
+    "documentationUrl": "https://github.com/TeodorVecerdi/Vecerdi.Extensions.Logging#readme"
+}
