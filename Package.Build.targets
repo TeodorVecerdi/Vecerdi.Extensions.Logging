@@ -1,0 +1,22 @@
+<Project>
+    <!--
+      Unity imports this file from an installed package into every project that isn't part of a package. It makes the
+      package's hand-written projects reachable from code that Unity generates the projects for, which only knows
+      projects generated from assembly definitions (<name>.gen.csproj):
+
+      - An assembly definition that references one of these assemblies asks for <name>.gen.csproj, which doesn't exist.
+      - Scripts outside any assembly definition (Assembly-CSharp) reference no hand-written project at all.
+    -->
+    <ItemGroup Condition="$(MSBuildProjectName.StartsWith('Assembly-CSharp'))">
+        <UpmProjectReference Include="Vecerdi.Extensions.Logging.gen.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <UpmProjectReference Update="Vecerdi.Extensions.Logging.gen.csproj">
+            <_HintPath>$(MSBuildThisFileDirectory)Vecerdi.Extensions.Logging/Vecerdi.Extensions.Logging.csproj</_HintPath>
+        </UpmProjectReference>
+        <UpmProjectReference Update="Vecerdi.Extensions.Logging.UnityCore.gen.csproj">
+            <_HintPath>$(MSBuildThisFileDirectory)Vecerdi.Extensions.Logging.UnityCore/Vecerdi.Extensions.Logging.UnityCore.csproj</_HintPath>
+        </UpmProjectReference>
+    </ItemGroup>
+</Project>
