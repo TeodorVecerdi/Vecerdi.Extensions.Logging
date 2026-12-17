@@ -1,0 +1,25 @@
+<Project Sdk="Unity.Test.Sdk">
+    <PropertyGroup>
+        <AssemblyName>Vecerdi.Extensions.Logging.Tests</AssemblyName>
+        <Nullable>enable</Nullable>
+        <UnityPlatformInclude>Editor</UnityPlatformInclude>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../Vecerdi.Extensions.Logging/Vecerdi.Extensions.Logging.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <UpmProjectReference Include="UnityEditor.TestRunner.gen.csproj" />
+        <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
+        <UpmProjectReference Include="UnityEngine.TestRunner.gen.csproj" />
+        <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Extensions.Configuration" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+        <PackageReference Include="Microsoft.Extensions.Logging" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Configuration" />
+    </ItemGroup>
+</Project>

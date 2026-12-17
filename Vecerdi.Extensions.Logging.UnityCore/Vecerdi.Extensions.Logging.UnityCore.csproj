@@ -1,0 +1,26 @@
+<Project Sdk="Unity.Sdk">
+    <PropertyGroup>
+        <AssemblyName>Vecerdi.Extensions.Logging.UnityCore</AssemblyName>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <UpmProjectReference Include="Vecerdi.Extensions.Core.csproj" />
+        <ProjectReference Include="../Vecerdi.Extensions.Logging/Vecerdi.Extensions.Logging.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
+        <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
+    </ItemGroup>
+
+    <!--
+      The integration with Vecerdi.Extensions.UnityCore compiles only where the project using this library has it: the
+      define follows whether the reference to Vecerdi.Extensions.Core resolved. Without it the assembly is empty.
+    -->
+    <Target Name="_DefineUnityCoreSupport" BeforeTargets="PrepareForBuild">
+        <PropertyGroup Condition="'@(ProjectReference->WithMetadataValue('Filename', 'Vecerdi.Extensions.Core'))' != ''">
+            <DefineConstants>$(DefineConstants);VELOG_UNITY_CORE_SUPPORT</DefineConstants>
+        </PropertyGroup>
+    </Target>
+</Project>
