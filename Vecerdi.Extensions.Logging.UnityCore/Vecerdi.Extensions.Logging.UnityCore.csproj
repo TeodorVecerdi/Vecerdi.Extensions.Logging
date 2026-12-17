@@ -4,12 +4,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Compile Remove="Tests/**" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <ProjectReference Include="../../Vecerdi.Extensions.UnityCore/Core/Vecerdi.Extensions.Core.csproj" />
-        <ProjectReference Include="../Vecerdi.Extensions.Logging.csproj" />
+        <ProjectReference Include="../../Vecerdi.Extensions.UnityCore/Vecerdi.Extensions.Core/Vecerdi.Extensions.Core.csproj" />
+        <ProjectReference Include="../Vecerdi.Extensions.Logging/Vecerdi.Extensions.Logging.csproj" />
     </ItemGroup>
 
     <ItemGroup>

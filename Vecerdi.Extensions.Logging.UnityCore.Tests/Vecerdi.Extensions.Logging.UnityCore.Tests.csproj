@@ -5,9 +5,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../../../Vecerdi.Extensions.UnityCore/Core/Vecerdi.Extensions.Core.csproj" />
-        <ProjectReference Include="../../Vecerdi.Extensions.Logging.csproj" />
-        <ProjectReference Include="../Vecerdi.Extensions.Logging.UnityCore.csproj" />
+        <ProjectReference Include="../../Vecerdi.Extensions.UnityCore/Vecerdi.Extensions.Core/Vecerdi.Extensions.Core.csproj" />
+        <ProjectReference Include="../Vecerdi.Extensions.Logging/Vecerdi.Extensions.Logging.csproj" />
+        <ProjectReference Include="../Vecerdi.Extensions.Logging.UnityCore/Vecerdi.Extensions.Logging.UnityCore.csproj" />
     </ItemGroup>
 
     <ItemGroup>
