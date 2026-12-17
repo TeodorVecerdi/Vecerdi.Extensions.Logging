@@ -14,13 +14,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Reference Include="Microsoft.Extensions.DependencyInjection.dll" />
-        <Reference Include="Microsoft.Extensions.Logging.dll" />
-        <Reference Include="Microsoft.Extensions.Options.dll" />
-        <Reference Include="Microsoft.Extensions.Primitives.dll" />
-    </ItemGroup>
-
-    <ItemGroup>
         <UnityDefineConstraint Include="VELOG_UNITY_CORE_SUPPORT" />
     </ItemGroup>
 
