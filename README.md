@@ -46,23 +46,33 @@ The package also works as a folder under `Assets/`, for example as a git submodu
 git submodule add https://github.com/TeodorVecerdi/Vecerdi.Extensions.Logging.git Assets/Scripts/Vecerdi.Extensions.Logging
 ```
 
-This is the way to use it on Unity 6000.7, which needs three more things to compile it:
+This library names the projects of the other Vecerdi libraries it uses
+(`<UpmProjectReference Include="Vecerdi.Extensions.Core.csproj" />`) instead of giving their paths. Installed through
+the Package Manager, Unity resolves those names itself. Under `Assets/` it doesn't: its list of names covers only
+packages, and a name it doesn't know is dropped without an error, so the build fails on the missing types instead.
+Add this to `UnityProject.Build.targets` at the project root, which Unity imports into every project outside a
+package. It looks up a name Unity left without a path among the projects under `Assets/`, by file name:
 
-1. A newer C# compiler, installed with
-   [UnityRoslynUpdater](https://github.com/DaZombieKiller/UnityRoslynUpdater).
-2. A `csc.rsp` file next to each of the package's `.asmdef` files, with at least
-   `-langversion:preview` and `-nullable:enable`. The package's `.gitignore` ignores these files.
-3. [PolySharp](https://www.nuget.org/packages/PolySharp), for the types that the newer language
-   features need.
+```xml
+<Project>
+    <ItemGroup>
+        <_FirstPartyProject Include="$(MSBuildThisFileDirectory)Assets/**/*.csproj" Exclude="$(MSBuildThisFileDirectory)Assets/**/*~/**" />
+        <!-- An item list doesn't expand inside a property function, but metadata that holds one does. -->
+        <UpmProjectReference Update="@(UpmProjectReference)">
+            <_FirstPartyProjects Condition="'%(_HintPath)' == ''">@(_FirstPartyProject)</_FirstPartyProjects>
+            <_HintPath Condition="'%(_HintPath)' == ''">$([System.Text.RegularExpressions.Regex]::Match('%(_FirstPartyProjects)', '[^;]*[\\/]$([System.Text.RegularExpressions.Regex]::Escape('%(Identity)'))(?=;|$)').Value)</_HintPath>
+        </UpmProjectReference>
+    </ItemGroup>
+</Project>
+```
 
 ### NuGet packages
 
-The package needs these NuGet packages and their dependencies, which the Package Manager cannot
-install. [NuGetForUnity](https://github.com/GlitchEnzo/NuGetForUnity) is one way to add them:
-
-- `Microsoft.Extensions.Logging`
-- `Microsoft.Extensions.Logging.Configuration`
-- `Microsoft.Extensions.Options`
+The NuGet packages it uses are `PackageReference`s in its projects. Unity 7 restores them, but its editor
+doesn't load their assemblies on its own: install the NuGet host patch into the editor with [UnityRoslynUpdater](https://github.com/TeodorVecerdi/UnityRoslynUpdater)'s
+`nuget` operation (`--only nuget`). The versions come from the `Directory.Packages.props` of the project that
+holds this one, or from this repository's own when there is none. They are: Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Configuration and Microsoft.Extensions.Options, and the
+packages they depend on.
 
 ## Registering the provider
 
