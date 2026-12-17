@@ -1,3 +1,4 @@
+#if VELOG_UNITY_CORE_SUPPORT
 using System;
 using Microsoft.Extensions.Logging;
 using Unity.Scripting.LifecycleManagement;
@@ -31,3 +32,4 @@ internal static class UnityLoggerFallback {
 #endif
     private static void Install() => Loggers.SetFallback(s_Provider);
 }
+#endif

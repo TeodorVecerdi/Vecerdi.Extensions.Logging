@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Microsoft.Extensions packages are NuGet package references instead of NuGetForUnity's plugin DLLs. The editor needs
   the NuGet host patch (UnityRoslynUpdater's `nuget` operation) to load them; a standalone checkout of this repository
   takes their versions from `Directory.Packages.props`.
+- The UnityCore integration (`Vecerdi.Extensions.Logging.UnityCore`) compiles whenever UnityCore is in the project: the
+  project defines `VELOG_UNITY_CORE_SUPPORT` itself when its reference to UnityCore resolves, so an install under `Assets/`
+  no longer needs the define in Player Settings, and without UnityCore the assembly is empty.
 
 ## [0.1.0] - 2026-12-04
 

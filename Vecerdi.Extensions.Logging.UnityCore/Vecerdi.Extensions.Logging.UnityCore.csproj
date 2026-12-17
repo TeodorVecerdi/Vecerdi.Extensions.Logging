@@ -14,14 +14,13 @@
         <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-        <UnityDefineConstraint Include="VELOG_UNITY_CORE_SUPPORT" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <UnityVersionDefine Include="ai.vecerdi.extensions.unity-core">
-            <Expression></Expression>
-            <Define>VELOG_UNITY_CORE_SUPPORT</Define>
-        </UnityVersionDefine>
-    </ItemGroup>
+    <!--
+      The integration with Vecerdi.Extensions.UnityCore compiles only where the project using this library has it: the
+      define follows whether the reference to Vecerdi.Extensions.Core resolved. Without it the assembly is empty.
+    -->
+    <Target Name="_DefineUnityCoreSupport" BeforeTargets="PrepareForBuild">
+        <PropertyGroup Condition="'@(ProjectReference->WithMetadataValue('Filename', 'Vecerdi.Extensions.Core'))' != ''">
+            <DefineConstants>$(DefineConstants);VELOG_UNITY_CORE_SUPPORT</DefineConstants>
+        </PropertyGroup>
+    </Target>
 </Project>

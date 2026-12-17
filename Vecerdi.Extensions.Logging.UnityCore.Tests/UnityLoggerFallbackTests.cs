@@ -1,3 +1,4 @@
+#if VELOG_UNITY_CORE_SUPPORT
 using System.Collections.Generic;
 using Microsoft.Extensions.Logging;
 using NUnit.Framework;
@@ -75,3 +76,4 @@ public sealed class UnityLoggerFallbackTests {
         Assert.That(m_Entries, Has.Count.EqualTo(1));
     }
 }
+#endif
