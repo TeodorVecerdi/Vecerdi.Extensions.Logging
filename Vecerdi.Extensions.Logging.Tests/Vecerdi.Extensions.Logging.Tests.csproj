@@ -16,14 +16,9 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Reference Include="Microsoft.Extensions.Configuration.dll" />
-        <Reference Include="Microsoft.Extensions.Configuration.Abstractions.dll" />
-        <Reference Include="Microsoft.Extensions.Configuration.Binder.dll" />
-        <Reference Include="Microsoft.Extensions.DependencyInjection.dll" />
-        <Reference Include="Microsoft.Extensions.Logging.dll" />
-        <Reference Include="Microsoft.Extensions.Logging.Configuration.dll" />
-        <Reference Include="Microsoft.Extensions.Options.dll" />
-        <Reference Include="Microsoft.Extensions.Options.ConfigurationExtensions.dll" />
-        <Reference Include="Microsoft.Extensions.Primitives.dll" />
+        <PackageReference Include="Microsoft.Extensions.Configuration" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+        <PackageReference Include="Microsoft.Extensions.Logging" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Configuration" />
     </ItemGroup>
 </Project>
