@@ -1,16 +1,17 @@
-<Project Sdk="Unity.Sdk">
+<Project Sdk="Unity.Test.Sdk">
     <PropertyGroup>
-        <AssemblyName>Vecerdi.Extensions.Logging</AssemblyName>
+        <AssemblyName>Vecerdi.Extensions.Logging.Tests</AssemblyName>
+        <UnityPlatformInclude>Editor</UnityPlatformInclude>
     </PropertyGroup>
 
     <ItemGroup>
-        <Compile Remove="Tests/**" />
-        <Compile Remove="UnityCore/**" />
-        <Compile Remove="Documentation~/**" />
+        <ProjectReference Include="../Vecerdi.Extensions.Logging/Vecerdi.Extensions.Logging.csproj" />
     </ItemGroup>
 
     <ItemGroup>
+        <UpmProjectReference Include="UnityEditor.TestRunner.gen.csproj" />
         <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
+        <UpmProjectReference Include="UnityEngine.TestRunner.gen.csproj" />
         <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
     </ItemGroup>
 
