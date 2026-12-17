@@ -1,0 +1,37 @@
+<Project Sdk="Unity.Test.Sdk">
+    <PropertyGroup>
+        <AssemblyName>Vecerdi.Extensions.Logging.UnityCore.Tests</AssemblyName>
+        <UnityPlatformInclude>Editor</UnityPlatformInclude>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../../Vecerdi.Extensions.UnityCore/Core/Vecerdi.Extensions.Core.csproj" />
+        <ProjectReference Include="../../Vecerdi.Extensions.Logging.csproj" />
+        <ProjectReference Include="../Vecerdi.Extensions.Logging.UnityCore.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <UpmProjectReference Include="UnityEditor.TestRunner.gen.csproj" />
+        <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
+        <UpmProjectReference Include="UnityEngine.TestRunner.gen.csproj" />
+        <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="Microsoft.Extensions.DependencyInjection.dll" />
+        <Reference Include="Microsoft.Extensions.Logging.dll" />
+        <Reference Include="Microsoft.Extensions.Options.dll" />
+        <Reference Include="Microsoft.Extensions.Primitives.dll" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <UnityDefineConstraint Include="VELOG_UNITY_CORE_SUPPORT" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <UnityVersionDefine Include="ai.vecerdi.extensions.unity-core">
+            <Expression></Expression>
+            <Define>VELOG_UNITY_CORE_SUPPORT</Define>
+        </UnityVersionDefine>
+    </ItemGroup>
+</Project>
