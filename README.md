@@ -215,12 +215,9 @@ Loggers.Initialize(null);
 UnityCore's [logging page](https://github.com/TeodorVecerdi/Vecerdi.Extensions.UnityCore/blob/main/Documentation~/utilities/logging.md)
 describes `Loggers` in full.
 
-This support is in a separate assembly, `Vecerdi.Extensions.Logging.UnityCore`, which is compiled
-only when the `VELOG_UNITY_CORE_SUPPORT` define is set:
-
-- With UnityCore installed through the Package Manager, the define is set for you.
-- With UnityCore embedded under `Assets/`, add `VELOG_UNITY_CORE_SUPPORT` to **Scripting Define Symbols**
-  in the Player settings.
+This support is in a separate assembly, `Vecerdi.Extensions.Logging.UnityCore`, which compiles it only when
+UnityCore is in the project, installed through the Package Manager or under `Assets/` alike: the project defines
+`VELOG_UNITY_CORE_SUPPORT` itself when its reference to `Vecerdi.Extensions.Core` resolves, and is empty otherwise.
 
 ## With Vecerdi.Extensions.DependencyInjection
 
